@@ -131,6 +131,13 @@ class Clean(HTMLParser):
 
 def main():
     prev = existing()
+    # Scheduled runs skip a week that already has a post (e.g. one started by hand),
+    # so a late GitHub schedule never publishes two posts close together.
+    if os.environ.get('SKIP_IF_RECENT') == '1' and prev:
+        latest = max(datetime.date.fromisoformat(p['date']) for p in prev)
+        if (datetime.date.today() - latest).days < 5:
+            print(f'A post was already published on {latest}; skipping this run.')
+            return
     topic = next_topic(prev)
     if topic:
         print(f'Topic from queue: {topic}')

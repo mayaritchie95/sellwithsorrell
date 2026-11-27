@@ -26,6 +26,7 @@ jobs:
         id: write
         env:
           ANTHROPIC_API_KEY: ${{ secrets.SELL_WITH_SORRELL_BLOGS || secrets.ANTHROPIC_API_KEY }}
+          SKIP_IF_RECENT: ${{ github.event_name == 'schedule' && '1' || '0' }}
         run: |
           ok=0
           for i in 1 2 3; do

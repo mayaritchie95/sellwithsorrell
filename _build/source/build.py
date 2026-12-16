@@ -404,8 +404,8 @@ def guide_card(key, title, blurb, inside):
             f'<a class="guide-cover" href="{pdf}" target="_blank" rel="noopener"><img src="images/guide-{key}-cover.webp" width="480" height="621" alt="Cover of {title}" loading="lazy" decoding="async"></a>'
             f'<div class="guide-body"><div class="eyebrow">Free download</div><h3>{title}</h3><p>{blurb}</p>'
             f'<p class="guide-inside"><strong>Inside:</strong> {inside}</p>'
-            f'<a class="btn btn-gold" href="{pdf}" download>Download the Guide</a> '
-            f'<a class="guide-view" href="{pdf}" target="_blank" rel="noopener">Read it online</a>'
+            f'<div class="guide-actions"><a class="btn btn-gold" href="{pdf}" download>Download the Guide</a>'
+            f'<a class="guide-view" href="{pdf}" target="_blank" rel="noopener">Read it online</a></div>'
             f'<p class="guide-meta">PDF &middot; 10 pages{f" &middot; {size:.1f} MB" if size else ""}</p></div></aside>')
 
 def band(h, p, btns):

@@ -401,16 +401,28 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
 @media print{.to-top,.a11y-btn,.a11y-panel{display:none!important}}
 
 /* ===== Free guide download card ===== */
-.guide-card{display:grid;grid-template-columns:170px 1fr;gap:28px;align-items:center;background:var(--black);color:#ccc;padding:28px;margin:30px 0 36px;position:relative}
+.guide-card{display:grid;grid-template-columns:clamp(120px,22%,170px) 1fr;gap:clamp(18px,3vw,28px);align-items:center;background:var(--black);color:#ccc;padding:clamp(20px,3.5vw,32px);margin:30px 0 36px;position:relative}
 .guide-card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--gold-grad)}
 .guide-cover{display:block;box-shadow:0 14px 30px rgba(0,0,0,.45);transition:transform .25s}
 .guide-cover:hover{transform:translateY(-3px)}
 .guide-cover img{width:100%;height:auto}
-.prose .guide-card h3{color:#fff;font-size:28px;margin:0 0 8px}
+.guide-body{min-width:0}
+.prose .guide-card h3{color:#fff;font-size:clamp(24px,3vw,28px);margin:0 0 8px}
 .prose .guide-card p{color:#c9c9c9;margin-bottom:12px;font-size:15px}
 .prose .guide-card .guide-inside strong{color:#fff}
 .guide-card .eyebrow{color:var(--gold-lt);margin-bottom:6px}
-.guide-card .btn{margin:6px 14px 6px 0}
-.prose .guide-card a.guide-view{color:var(--gold-lt);text-decoration:underline;text-underline-offset:3px;font-size:14px}
-.prose .guide-card .guide-meta{font-size:12px;color:#8d8d8d;margin:8px 0 0}
-@media (max-width:580px){.guide-card{grid-template-columns:1fr;padding:24px}.guide-cover{max-width:180px}}
+.guide-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:6px}
+.guide-actions .btn{margin:0;text-align:center;white-space:nowrap}
+.prose .guide-card a.guide-view{color:var(--gold-lt);text-decoration:underline;text-underline-offset:3px;font-size:14px;white-space:nowrap;padding:6px 0}
+.prose .guide-card .guide-meta{font-size:12px;color:#8d8d8d;margin:12px 0 0}
+/* phones: stack the cover above the text, full-width button */
+@media (max-width:600px){
+  .guide-card{grid-template-columns:1fr;text-align:center;margin:24px 0 30px}
+  .guide-cover{width:150px;margin:0 auto}
+  .guide-actions{flex-direction:column;align-items:stretch;gap:8px}
+  .guide-actions .btn{width:100%;padding:15px 16px}
+  .prose .guide-card a.guide-view{align-self:center}
+}
+
+/* dropdowns near the right edge open leftward so they never push past the screen */
+@media (min-width:1021px){nav>ul>li:nth-last-child(-n+4) .dd{left:auto;right:0}}

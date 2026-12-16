@@ -395,6 +395,19 @@ def embed(name, note):
     return (f'<!-- myRealPage embed "{name}" not added yet -->'
             f'<div class="embed-cta"><h3>{h}</h3><p>{p}</p><a class="btn btn-gold" href="recip.html">Search listings</a> {second}</div>')
 
+
+def guide_card(key, title, blurb, inside):
+    """Free downloadable PDF guide card (cover + download button)."""
+    pdf = f'guides/christian-sorrell-{key}-guide.pdf'
+    size = os.path.getsize(os.path.join(OUT, pdf)) / 1048576 if os.path.exists(os.path.join(OUT, pdf)) else 0
+    return (f'<aside class="guide-card" aria-label="{title} (free download)">'
+            f'<a class="guide-cover" href="{pdf}" target="_blank" rel="noopener"><img src="images/guide-{key}-cover.webp" width="480" height="621" alt="Cover of {title}" loading="lazy" decoding="async"></a>'
+            f'<div class="guide-body"><div class="eyebrow">Free download</div><h3>{title}</h3><p>{blurb}</p>'
+            f'<p class="guide-inside"><strong>Inside:</strong> {inside}</p>'
+            f'<a class="btn btn-gold" href="{pdf}" download>Download the Guide</a> '
+            f'<a class="guide-view" href="{pdf}" target="_blank" rel="noopener">Read it online</a>'
+            f'<p class="guide-meta">PDF &middot; 10 pages{f" &middot; {size:.1f} MB" if size else ""}</p></div></aside>')
+
 def band(h, p, btns):
     b = ''.join(f'<a class="btn" href="{h_}">{l}</a>' for l, h_ in btns)
     return f'<section class="band dark"><div class="wrap"><h2 style="margin-bottom:6px">{h}</h2><p class="lead" style="margin:18px auto 26px">{p}</p>{b}</div></section>'
@@ -519,7 +532,7 @@ buy_faq_h, buy_faq_s = faq([
     ('Should I sell my current home first or buy first?', 'It depends on your finances and the market. Buying first gives you certainty on your next home; selling first gives you certainty on your budget. We\'ll weigh both options, including bridge financing, based on your situation.'),
 ])
 buy_main = '''<h2>Buying a home in Niagara</h2>
-<p>Whether it\'s your first home, your forever home or a smart investment, buying in St. Catharines and the Niagara region should feel exciting, not overwhelming. Here\'s how we\'ll work together from first conversation to keys in hand.</p>''' + steps([
+<p>Whether it\'s your first home, your forever home or a smart investment, buying in St. Catharines and the Niagara region should feel exciting, not overwhelming. Here\'s how we\'ll work together from first conversation to keys in hand.</p>''' + guide_card("buyers", "The Buyer's Guide", "Christian's step-by-step handbook for buying with confidence in Niagara, Hamilton and surrounding areas, from your first budget conversation to the day you get your keys.", "Money &middot; Search &middot; Showings &middot; Offers &middot; Costs &middot; Closing") + '''''' + steps([
     ('Consultation', 'We\'ll talk about what you need, what you want, your timeline and the neighbourhoods that fit your lifestyle.'),
     ('Get pre-approved', 'A mortgage pre-approval sets a clear budget and makes your offer stronger. I can introduce you to trusted local lenders.'),
     ('Search and showings', 'I\'ll set you up with automatic MLS&reg; alerts and book showings, pointing out what matters: condition, layout, location and resale value.'),
@@ -580,7 +593,7 @@ sell_faq_h, sell_faq_s = faq([
     ('What does it cost to sell?', 'Typical costs include real estate commission, legal fees and any mortgage discharge penalties. I\'ll give you a clear estimate of your net proceeds before you list.'),
 ])
 sell_main = '''<h2>Selling your home in Niagara</h2>
-<p>Selling isn\'t just about putting a sign on the lawn. It\'s about pricing correctly from day one, presenting your home at its best and putting it in front of the right buyers, then negotiating to protect your bottom line.</p>''' + steps([
+<p>Selling isn\'t just about putting a sign on the lawn. It\'s about pricing correctly from day one, presenting your home at its best and putting it in front of the right buyers, then negotiating to protect your bottom line.</p>''' + guide_card("sellers", "The Seller's Guide", "How to price it right, prepare it beautifully and sell with confidence. A complete handbook for Niagara and Hamilton homeowners who want the strongest result.", "Pricing &middot; Staging &middot; Marketing &middot; Offers &middot; Costs &middot; Closing") + '''''' + steps([
     ('Free home evaluation', 'A detailed market analysis using recent comparable sales and current competition to set the right price.'),
     ('Preparation', 'Practical advice on repairs, decluttering and staging so your home photographs and shows beautifully.'),
     ('Professional marketing', 'Professional photography, MLS&reg; exposure, social media and targeted promotion. <a href="marketing-strategy.html">See my marketing strategy</a>.'),
@@ -636,7 +649,7 @@ inv_faq_h, inv_faq_s = faq([
     ('Can you help me find tenants?', 'Yes. I can help market your rental and screen prospective tenants, as I\'ve done for landlord clients.'),
 ])
 inv_main = '''<h2>Investing in Niagara real estate</h2>
-<p>Real estate investing is personal for me, and it\'s a big part of how I approach every deal. I look past the listing photos to the numbers: rent potential, carrying costs, cash flow and long-term appreciation.</p>
+<p>Real estate investing is personal for me, and it\'s a big part of how I approach every deal. I look past the listing photos to the numbers: rent potential, carrying costs, cash flow and long-term appreciation.</p>''' + guide_card("investment", "The Investment Guide", "How to buy and run rental property in Niagara, Hamilton and surrounding areas: the numbers, the Ontario rules and a clear plan to your first or next door.", "Cash flow &middot; Cap rates &middot; Ontario rules &middot; A 90-day plan to your first offer") + '''
 <h3>How I help investors</h3>
 <ul><li><strong>Deal analysis:</strong> realistic rent estimates, expenses and cash-flow projections before you make an offer</li>
 <li><strong>Finding opportunities:</strong> properties with suite potential, value-add upgrades or strong rental demand</li>

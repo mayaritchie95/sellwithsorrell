@@ -399,3 +399,18 @@ html.a11y-read h1,html.a11y-read h2,html.a11y-read h3{font-family:Georgia,serif!
 html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 @media (max-width:580px){.to-top,.a11y-btn{bottom:16px;width:44px;height:44px}.to-top{right:16px}.a11y-btn{left:16px}.a11y-panel{left:16px;right:16px;width:auto;bottom:72px}}
 @media print{.to-top,.a11y-btn,.a11y-panel{display:none!important}}
+
+/* ===== Free guide download card ===== */
+.guide-card{display:grid;grid-template-columns:170px 1fr;gap:28px;align-items:center;background:var(--black);color:#ccc;padding:28px;margin:30px 0 36px;position:relative}
+.guide-card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--gold-grad)}
+.guide-cover{display:block;box-shadow:0 14px 30px rgba(0,0,0,.45);transition:transform .25s}
+.guide-cover:hover{transform:translateY(-3px)}
+.guide-cover img{width:100%;height:auto}
+.prose .guide-card h3{color:#fff;font-size:28px;margin:0 0 8px}
+.prose .guide-card p{color:#c9c9c9;margin-bottom:12px;font-size:15px}
+.prose .guide-card .guide-inside strong{color:#fff}
+.guide-card .eyebrow{color:var(--gold-lt);margin-bottom:6px}
+.guide-card .btn{margin:6px 14px 6px 0}
+.prose .guide-card a.guide-view{color:var(--gold-lt);text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.prose .guide-card .guide-meta{font-size:12px;color:#8d8d8d;margin:8px 0 0}
+@media (max-width:580px){.guide-card{grid-template-columns:1fr;padding:24px}.guide-cover{max-width:180px}}

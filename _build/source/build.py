@@ -401,7 +401,7 @@ def guide_card(key, title, blurb, inside):
     pdf = f'guides/christian-sorrell-{key}-guide.pdf'
     size = os.path.getsize(os.path.join(OUT, pdf)) / 1048576 if os.path.exists(os.path.join(OUT, pdf)) else 0
     return (f'<aside class="guide-card" aria-label="{title} (free download)">'
-            f'<a class="guide-cover" href="{pdf}" target="_blank" rel="noopener"><img src="images/guide-{key}-cover.webp" width="480" height="621" alt="Cover of {title}" loading="lazy" decoding="async"></a>'
+            f'<a class="guide-cover" href="{pdf}" target="_blank" rel="noopener"><img src="images/guide-{key}-cover.webp" width="480" height="606" alt="Cover of {title}" loading="lazy" decoding="async"></a>'
             f'<div class="guide-body"><div class="eyebrow">Free download</div><h3>{title}</h3><p>{blurb}</p>'
             f'<p class="guide-inside"><strong>Inside:</strong> {inside}</p>'
             f'<div class="guide-actions"><a class="btn btn-gold" href="{pdf}" download>Download the Guide</a>'
